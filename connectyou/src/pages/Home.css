@@ -214,7 +214,7 @@
   --bg: #040814;
 }
 
-/* only box-sizing here, NO margin/padding reset (it was overriding tailwind's px-4, pt-32, p-4, mb-4 etc) */
+/* margin/padding was overriding tailwind */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -226,15 +226,14 @@ html {
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  font-family: "Orbitron", sans-serif;
+  font-family: "", sans-serif;
   color: white;
 }
 
 /*
-   FUTURISTIC HUD BACKGROUND
+   FUTURISTIC HUD BACKGROUND; ref: https://codepen.io/tofjadesign/pen/qEqLXRG
+   customized it to only display grids in conversation and borrowed colour theme (cyberpunk style)
 */
-
-
 @keyframes gridMove {
   from {
     transform: translateY(0);
