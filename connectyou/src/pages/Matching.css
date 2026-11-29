@@ -292,3 +292,52 @@
 .connect-btn:hover .connect-btn-icon {
   transform: translate3d(10px, -50%, 0);
 }
+
+/* GAI Mode Search Bar */
+.search-bar {
+  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.gai-on .search-bar {
+  background-color: #00f0fc;
+  border-color: #00f5ff;
+}
+
+.gai-on #searchInput { color: #04131a; }
+.gai-on #searchInput::placeholder { color: rgba(4, 19, 26, 0.55); }
+.gai-on .search-icon { color: #04131a; }
+
+ .gai-on .search-bar {
+  animation: 1s ease-in-out infinite;
+}
+
+.gai-panel {
+  border-radius: 18px;
+  background: rgba(15, 25, 40, 0.75);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(0, 245, 255, 0.4);
+  transform-origin: top center;
+  animation: gaiOpen 0.2s;
+}
+
+@keyframes gaiOpen {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.gai-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00f5ff;
+  animation: gaiDot 1s ease-in-out infinite;
+}
+
+/*just add delay for it to be like a loading animation */
+.gai-dot:nth-child(2) { animation-delay: 0.15s; }
+.gai-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes gaiDot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}

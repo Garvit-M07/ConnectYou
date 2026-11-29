@@ -67,7 +67,10 @@ function Chatting() {
       setChats([]);
       setChatError("");
 
-      if (!user) return;
+      if (!user) {
+        navigate("/");
+        return;
+      }
 
       try {
         const userChats = await getCurrentUserChats(user.uid);
