@@ -13,7 +13,7 @@ const particles = Array.from({ length: 24 }, () => ({
   delay: Math.random() * 8,
 }));
 
-
+// to get all the users chatting with the current user
 async function getCurrentUserChats(currentUid) {
   const chatsQuery = query(
     collection(db, "chats"),
@@ -24,6 +24,7 @@ async function getCurrentUserChats(currentUid) {
   const chats = [];
   const namesByUid = new Map();
 
+  //iterate thro the doc
   for (const chatDoc of snapshot.docs) {
     const { users } = chatDoc.data();
     const otherUid = users.find((uid) => uid !== currentUid);
@@ -40,6 +41,7 @@ async function getCurrentUserChats(currentUid) {
       namesByUid.set(otherUid, name || "Unknown user");
     }
 
+    //list to get current user chats and then display
     chats.push({
       chatId: chatDoc.id,
       name: namesByUid.get(otherUid),
@@ -86,7 +88,7 @@ function Chatting() {
     });
   }, []);
 
-  // put the indicator under "Chats" (3rd link) when the page loads
+  // put the indicator under "Chats" when the page loads
   useEffect(() => {
     resetIndicator();
   }, []);
@@ -107,13 +109,13 @@ function Chatting() {
     }
   }
 
+  //to navigate
   function goTo(e, path) {
     e.preventDefault();
     setMenuOpen(false);
     navigate(path);
   }
 
-  // (there was a second handleLogout here, one is enough)
   async function handleLogout() {
     await signOut(auth);
     navigate("/", { replace: true });
@@ -174,7 +176,7 @@ function Chatting() {
       </div>
 
 
-      {/* pt-32 so the fixed navbar doesnt cover the title */}
+      {/* the fixed navbar doesnt cover the title */}
       <main className="relative z-10 mx-auto w-full max-w-2xl px-4 pt-32 pb-10 sm:px-6">
         <h1 className="mb-5 text-2xl font-bold tracking-tight sm:text-3xl">
           Your chats

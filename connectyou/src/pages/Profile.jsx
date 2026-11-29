@@ -6,8 +6,7 @@ import { doc, getDoc, updateDoc} from "firebase/firestore";
 import { auth, db } from "../firebase";
 import "./Home.css";   // the particles css + navbar css is in here
 
-// credits
-// bg particles: https://codepen.io/perror12/pen/gbwZKQg
+
 
 const particles = Array.from({ length: 24 }, () => ({
   left: Math.random() * 100,
@@ -130,7 +129,9 @@ function Profile() {
 
         setFieldErrors({});   // everything is fine, clear the old errors
 
+        //update doc with things that were changed
         try {
+          //we do each thing individually because firebase gives error if key remains same in update doc
             if (firstName !== oldFirstName) {
                 await updateDoc(doc(db, "users", auth.currentUser?.uid), {
                     firstName: firstName,
@@ -296,7 +297,7 @@ function Profile() {
             </div>
 
 
-            {/* NOT editing: just show everything */}
+            {/* show mode when editing is false */}
             {!editing && (
               <div>
                 <div className="text-xs text-cyan-300 tracking-widest mb-1">MAJOR</div>
@@ -330,7 +331,7 @@ function Profile() {
             )}
 
 
-            {/* edit mode (defaultValue = start with the saved value, then you can type) */}
+            {/* edit mode (defaultValue = start with the saved value from db, then edit) */}
             {editing && (
               <div className="flex flex-col gap-3 m-5">
 

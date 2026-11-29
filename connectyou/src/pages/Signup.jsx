@@ -6,6 +6,8 @@ import { doc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import "./Home.css";
 
+
+//bg particles
 const particles = Array.from({ length: 24 }, () => ({
   left: Math.random() * 100,
   size: Math.random() * 6 + 2,
@@ -86,7 +88,7 @@ function Signup() {
     e.preventDefault();
     setGeneralError("");
 
-    // check everything first
+    // check everything first and give respective errors
     const newErrors = {};
 
     if (form.firstName.trim() === "") newErrors.firstName = "First name is required";

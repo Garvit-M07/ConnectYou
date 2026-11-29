@@ -84,7 +84,7 @@ function Home() {
     }
   }
 
-
+//navigation
   function goTo(e, path) {
     e.preventDefault();
     setMenuOpen(false);
@@ -148,6 +148,7 @@ function Home() {
     navigate("/");
   }
 
+  //individual person
   const person = people[index];
 
 

@@ -117,18 +117,17 @@
 }
 
 
-/* ---------- PANEL ---------- */
+/* PANEL */
 
 .neo-card {
   position: relative;
-  /* !important so nothing else (tailwind, index.css) can make the card big again */
   width: 360px !important;
   min-width: 0 !important;
   max-width: 92vw !important;
   height: auto !important;
   min-height: 0 !important;
   max-height: none !important;
-  flex: 0 0 auto !important; /* the panel wrapper is a flex box, this stops the card from stretching */
+  flex: 0 0 auto !important; 
   align-self: center;
   padding: 22px 54px;
   border-radius: 20px;

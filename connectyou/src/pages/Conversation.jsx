@@ -5,13 +5,19 @@ import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "../firebase";
 
 
+/* 
+The message doc stores messages, timestamp, and uid of the person who sent the message in 3 seperate 1D lists
+To find who sent the message, we access the doc thro the ID and then iterate through the three lists separately and 
+respectively classify who sent the message based on the UIDs stored
+*/
+
 function getDayText(ms) {
   const date = new Date(ms);
   const today = new Date();
   const yesterday = new Date();
   yesterday.setDate(today.getDate() - 1);   // today minus 1 day
 
-  // toDateString() gives "Thu Nov 26 2026"
+  // "Thu Nov 26 2026"
   if (date.toDateString() === today.toDateString()) return "Today";
   if (date.toDateString() === yesterday.toDateString()) return "Yesterday";
 
@@ -60,7 +66,7 @@ function Conversation() {
             const snap = await getDoc(chatRef);
             const data = snap.data();
 
-            // copy each list and add the new item at the end
+            // copy each list to append and add the new item at the end
             const newMessages = [...data.messages, text];
             const newSentBy = [...data.messagesSentBy, auth.currentUser.uid];
             const newTimes = [...data.messagesTimestamp, Date.now()];
@@ -94,7 +100,6 @@ function Conversation() {
           <h1 className="truncate text-lg font-semibold">{otherName}</h1>
         </header>
 
-        {/* font-['Exo_2',sans-serif] = readable font that looks like orbitron (loaded in index.html) */}
         <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-4 font-['Exo_2',sans-serif] sm:p-6">
 
         {messages.length === 0 && (
@@ -119,7 +124,7 @@ function Conversation() {
                 </div>
             )}
 
-            {/* the message bubble you already have */}
+            {/* the message bubble*/}
             <div className={"flex " + (sentBy[i] === auth.currentUser?.uid ? "justify-end" : "justify-start")}>
                 <div className={"max-w-[75%] rounded-2xl px-4 py-2 " + (sentBy[i] === auth.currentUser?.uid ? "bg-violet-600" : "bg-[#352f45]")}>
                 <p>{m}</p>

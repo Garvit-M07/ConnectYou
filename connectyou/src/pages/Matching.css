@@ -182,9 +182,8 @@
 }
 
 
-/* ---------- CARDS ---------- */
-/* named match-card (not neo-card) because Home.css has a neo-card with !important
-   and that was forcing every card here to be 360px wide */
+/* CARDS  */
+/* named match-card (not neo-card) because neo-card in home.css file was overriding properties */
 
 .match-card {
   display: flex;
@@ -212,7 +211,7 @@
   gap: 5px;
 }
 
-/* connect button (cut corner + sliding fill + arrow) */
+/* connect button */
 .connect-btn {
   position: relative;
   display: flex;
@@ -337,6 +336,7 @@
 .gai-dot:nth-child(2) { animation-delay: 0.15s; }
 .gai-dot:nth-child(3) { animation-delay: 0.3s; }
 
+/* dots translate along y-axis to give typing type loading animation*/
 @keyframes gaiDot {
   0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
   30% { transform: translateY(-6px); opacity: 1; }

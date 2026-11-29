@@ -25,13 +25,10 @@ function Matching() {
     const [person, setPerson] = useState([]);
     const [filtered, setFiltered] = useState([]);   // the people that match the search
 
-    // const [error, setError] = useState("");
-    // const [index, setIndex] = useState(0);
-
     const [text, setText] = useState("");   // the text in the search bar
     const [menuOpen, setMenuOpen] = useState(false);   // for the hamburger on mobile
 
-    //for the ai, we name it GAI cuz it seems cool (gemini+ai = gai??)
+    //for the ai, we name it GAI (we use gemma api) (gemini+ai = gai??)
     const [gaiMode, setGaiMode] = useState(false);       
     const [gaiMessages, setGaiMessages] = useState([]);  
     const [gaiLoading, setGaiLoading] = useState(false); 
@@ -243,8 +240,8 @@ function Matching() {
             setFiltered(person);
         }
 
-    // if user logs out, redirect to login page
-    //we dont want to carry out functions if user is not logged in, so we listen for any changes in the authentication state of the user
+        // if user logs out, redirect to login page
+        //we dont want to carry out functions if user is not logged in, so we listen for any changes in the authentication state of the user
         const unsub = onAuthStateChanged(auth, async (user) => {
             if (!user) {
             navigate("/");
@@ -290,6 +287,7 @@ function Matching() {
     }
   }
 
+  //navigate
   function goTo(e, path) {
     e.preventDefault();
     setMenuOpen(false);
@@ -352,9 +350,6 @@ function Matching() {
 
       </div>
 
-
-
-    {/* pt-32 so the fixed navbar doesnt cover the search bar */}
     <main className="relative z-10 w-full px-4 pt-32 pb-10 sm:px-8">
 
     {/* search bar (mx-auto keeps it in the middle) */}
@@ -424,7 +419,7 @@ function Matching() {
 
 
     {/* grid of cards (starts from the left) */}
-    {/* the card classes are match-card now, because neo-card from Home.css has !important and was breaking the size here */}
+    {/* the card classes are match-card now, because neo-card from Home.css was overriding effects */}
     
 
     <div className="mt-10 grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
@@ -473,7 +468,7 @@ function Matching() {
                         <a href={p.linkedin} target="_blank" rel="noreferrer" className="text-sm text-cyan-300 underline block mb-1">LinkedIn profile</a>
                     )}
 
-                    {/* mt-auto pushes the button to the bottom of the card, pt-5 keeps a gap above it */}
+                    {/* to push button below and have a gap as well */}
                     <div className="mt-auto pt-5">
                     <button onClick={() => handleConnect(p)} className="connect-btn">
                         <span className="connect-btn-label">CONNECT</span>

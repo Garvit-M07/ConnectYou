@@ -41,6 +41,7 @@ function ConnectionAnimation() {
 function App() {
   const navigate = useNavigate();
 
+  //to fetch inputs
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -71,8 +72,8 @@ function App() {
   }
 
   function showError(err) {
-    console.log(err.code);
 
+    //display errors
     if (err.code === "auth/invalid-email") {
       setEmailError("Enter a valid email");
     } else if (err.code === "auth/user-not-found") {
@@ -94,8 +95,6 @@ function App() {
 
   async function handleLogin(e) {
     e.preventDefault();
-
-    
     clearErrors();
 
     let ok = true;
@@ -119,10 +118,10 @@ function App() {
     setLoading(true);
 
     try {
-      // step 1: firebase authentication
+      // firebase authentication
       const result = await signInWithEmailAndPassword(auth, email, password);
 
-      // step 2: firestore
+      // firestore
       await checkUserInDb(result.user);
     } catch (err) {
       showError(err);
@@ -135,6 +134,7 @@ function App() {
     clearErrors();
 
     try {
+      //signin with google
       const provider = new GoogleAuthProvider();
       const result = await signInWithPopup(auth, provider);
       await checkUserInDb(result.user);
