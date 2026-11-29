@@ -74,7 +74,7 @@ VITE_FIREBASE_API_KEY=your_firebase_api_key
 VITE_FIREBASE_AUTH_DOMAIN=your_firebase_auth_domain
 VITE_FIREBASE_PROJECT_ID=your_firebase_project_id
 VITE_FIREBASE_APP_ID=your_firebase_app_id
-VITE_GEMINI_API_KEY=
+VITE_GEMINI_API_KEY=your_gemma_api_key
 ```
 
 Copy the values from the previous step where you kept a note of these values while creating the application.
