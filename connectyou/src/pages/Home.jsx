@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaSignOutAlt, FaUserCircle, FaChevronRight, FaChevronLeft, FaGlobe, FaUserFriends, FaCommentDots } from "react-icons/fa";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
+import { collection, getDocs, addDoc, serverTimestamp, query, where } from "firebase/firestore";
 import { auth, db } from "../firebase";
 import "./Home.css";
 
@@ -123,25 +123,41 @@ function Home() {
     }
   }
 
-  async function handleConnect() {
-    try {
-      //chatting doc framework
-      //every chat will have a seperate document with the users chatting and the messages and also sent by whom
-      await addDoc(collection(db, "chats"), {
-        users: [auth.currentUser.uid, person.id],
-        createdAt: serverTimestamp(),
-        messages: [],
-        messagesSentBy: [],
-        messagesTimestamp: [],
-      });
+  async function handleConnect(p) {
+      try {
+          const myId = auth.currentUser.uid;
 
+          //get chats to look thro if chat already exists
+          const q = query(collection(db, "chats"), where("users", "array-contains", myId));
+          const snap = await getDocs(q);
 
-      navigate("/chatting", { state: { otherUid: person.id, otherName: person.firstName } });
-    } catch (err) {
-      console.log(err);
-      setError("Couldn't connect (" + err.code + ")");
-    }
-  }
+          let chatId = "";
+            snap.forEach((d) => {
+            if (d.data().users.includes(p.id)) {
+                chatId = d.id;
+            }
+            });
+
+            // if no chat found then make a new chat
+            if (chatId === "") {
+
+              //every chat has a seperate id and if no chat exists make a new one
+            const docRef = await addDoc(collection(db, "chats"), {
+                users: [myId, p.id],
+                createdAt: serverTimestamp(),
+                messages: [],
+                messagesSentBy: [],
+                messagesTimestamp: [],
+            });
+            chatId = docRef.id;
+            }
+
+            // redirect to the chat directly (Conversation)
+            navigate("/chatting/" + chatId, { state: { name: p.firstName + " " + p.lastName } });
+        } catch (err) {
+          console.log(err);
+        }
+      }
 
   async function handleLogout() {
     await signOut(auth);
