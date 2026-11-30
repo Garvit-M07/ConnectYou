@@ -123,41 +123,40 @@ function Home() {
     }
   }
 
-  async function handleConnect(p) {
-      try {
-          const myId = auth.currentUser.uid;
+  async function handleConnect() {
+    try {
+      const myId = auth.currentUser.uid;
 
-          //get chats to look thro if chat already exists
-          const q = query(collection(db, "chats"), where("users", "array-contains", myId));
-          const snap = await getDocs(q);
+      // get my chats to look through if a chat already exists
+      const q = query(collection(db, "chats"), where("users", "array-contains", myId));
+      const snap = await getDocs(q);
 
-          let chatId = "";
-            snap.forEach((d) => {
-            if (d.data().users.includes(p.id)) {
-                chatId = d.id;
-            }
-            });
-
-            // if no chat found then make a new chat
-            if (chatId === "") {
-
-              //every chat has a seperate id and if no chat exists make a new one
-            const docRef = await addDoc(collection(db, "chats"), {
-                users: [myId, p.id],
-                createdAt: serverTimestamp(),
-                messages: [],
-                messagesSentBy: [],
-                messagesTimestamp: [],
-            });
-            chatId = docRef.id;
-            }
-
-            // redirect to the chat directly (Conversation)
-            navigate("/chatting/" + chatId, { state: { name: p.firstName + " " + p.lastName } });
-        } catch (err) {
-          console.log(err);
+      let chatId = "";
+      snap.forEach((d) => {
+        if (d.data().users.includes(person.id)) {
+          chatId = d.id;
         }
+      });
+
+      // if no chat found then make a new chat
+      if (chatId === "") {
+        const docRef = await addDoc(collection(db, "chats"), {
+          users: [myId, person.id],
+          createdAt: serverTimestamp(),
+          messages: [],
+          messagesSentBy: [],
+          messagesTimestamp: [],
+        });
+        chatId = docRef.id;
       }
+
+      // go straight to that chat
+      navigate("/chatting/" + chatId, { state: { name: person.firstName + " " + person.lastName } });
+    } catch (err) {
+      console.log(err);
+      setError("Couldn't connect (" + err.code + ")");
+    }
+  }
 
   async function handleLogout() {
     await signOut(auth);
